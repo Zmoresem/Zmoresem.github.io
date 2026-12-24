@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zmoresem.github.io/sitemap.xml
