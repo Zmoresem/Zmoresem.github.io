@@ -1,6 +1,6 @@
 @font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--zone:#edf2fd;--text:#10172b;--muted:#4c566e;--line:#cfd8ea;--link:#1443c4;--field:#1443c4;--mark:#ffd43a}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1122;--zone:#151d36;--text:#eceffa;--muted:#aab4cf;--line:#2c3759;--link:#9db8ff;--field:#1a3fae}}
+:root{color-scheme:light;--bg:#fff;--zone:#edf2fd;--text:#10172b;--muted:#4c566e;--line:#cfd8ea;--link:#1443c4;--field:#1443c4;--mark:#ffd43a;--note:#ffd43a;--note-text:#10172b}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1122;--zone:#151d36;--text:#eceffa;--muted:#aab4cf;--line:#2c3759;--link:#9db8ff;--field:#1a3fae;--note:#3b3110;--note-text:#fff0b8}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Schibsted Grotesk",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
@@ -12,6 +12,7 @@ a{color:var(--link);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--mark);outline-offset:3px;box-shadow:0 0 0 3px #10172b}
 img,svg{display:block;max-width:100%}
+img{height:auto}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:16px;top:8px;z-index:2;background:#fff;color:#10172b;padding:10px 14px}
 .band{padding:clamp(48px,7vw,88px) max(5vw,16px)}
@@ -88,9 +89,18 @@ footer>*{max-width:1160px;margin:0 auto}
 .post a{overflow-wrap:anywhere}
 .tips{background:var(--zone);border-radius:8px;padding:20px 24px 12px;margin:20px 0}
 .tips ul{margin:0}
-.callout{background:var(--mark);color:#10172b;border-radius:8px;padding:18px 24px;margin:28px 0}
+.callout{background:var(--note);color:var(--note-text);border-radius:8px;padding:18px 24px;margin:28px 0}
 .callout p{margin:0}
 .callout a{color:inherit}
+.callout.quiet{background:var(--zone);color:inherit}
+.post h3{margin:32px 0 8px}
+.post>img,.post figure,.post pre{margin:28px 0}
+code{font:.88em/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--zone);border:1px solid var(--line);border-radius:4px;padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:17px;tab-size:4}
+pre code{display:block;width:max-content;background:none;border:0;padding:0}
+.diagram{overflow-x:auto;background:#fff;color:#10172b;border:1px solid var(--line);border-radius:8px;padding:16px}
+.diagram>*{width:100%;min-width:640px}
+figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:17px}
 th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -99,4 +109,4 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 @media (min-width:1001px){.toc summary{list-style:none;pointer-events:none}.toc summary::-webkit-details-marker{display:none}.toc::details-content{content-visibility:visible;height:auto}
 @supports not selector(::details-content){.toc summary{list-style:revert;pointer-events:auto}}}
 @media (max-width:1000px){.layout{display:block;max-width:680px;padding-top:20px}.toc{position:static;border-bottom:1px solid var(--line);margin-bottom:24px;font-size:16px}.toc summary{padding:12px 0}.toc ol{padding-bottom:12px}.toc a{padding:10px 0}}
-@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:28px}.intro p{font-size:18px}.track{max-height:none}.posts,.about{grid-template-columns:minmax(0,1fr)}.posts{gap:40px}.next li{grid-template-columns:minmax(0,1fr)}.layout{font-size:17px}.tips{padding:18px 18px 10px}.callout{padding:16px 18px}}
+@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:28px}.intro p{font-size:18px}.track{height:180px;overflow:hidden}.posts,.about{grid-template-columns:minmax(0,1fr)}.posts{gap:40px}.next li{grid-template-columns:minmax(0,1fr)}.layout{font-size:17px}.tips{padding:18px 18px 10px}.callout{padding:16px 18px}}
