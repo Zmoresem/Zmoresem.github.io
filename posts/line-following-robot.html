@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Follower Robot with ESP32-S3 and PID: Why It Failed on Race Day</title>
+<meta name="description" content="How we built an ESP32-S3 line-following robot with 14 sensors on perfboard, how it steers with PID, and why it failed on a shiny competition track.">
+<link rel="canonical" href="https://zmoresem.github.io/posts/line-following-robot.html">
+<meta property="og:title" content="Line Follower Robot with ESP32-S3 and PID: Why It Failed on Race Day">
+<meta property="og:description" content="How we built an ESP32-S3 line-following robot with 14 sensors on perfboard, how it steers with PID, and why it failed on a shiny competition track.">
+<meta property="og:url" content="https://zmoresem.github.io/posts/line-following-robot.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://zmoresem.github.io/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Cpath d='M9 32V20q0-5 5-5h4q5 0 5-5V0' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Our robot was flawless at home. Then came the competition",
+ "description": "How we built an ESP32-S3 line-following robot with 14 sensors on perfboard, how it steers with PID, and why it failed on a shiny competition track.",
+ "url": "https://zmoresem.github.io/posts/line-following-robot.html",
+ "mainEntityOfPage": "https://zmoresem.github.io/posts/line-following-robot.html",
+ "image": "https://zmoresem.github.io/images/share.png",
+ "datePublished": "2026-12-28",
+ "author": {
+  "@type": "Person",
+  "@id": "https://zmoresem.github.io/#zain",
+  "name": "Muhammad Zain Adil",
+  "url": "https://zmoresem.github.io/",
+  "sameAs": [
+   "https://github.com/Zmoresem",
+   "https://www.linkedin.com/in/zain-adil-724514206/"
+  ]
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="post-head">
+<div class="bar"><a class="home" href="../index.html">Built at Air Uni</a><nav aria-label="Main"><a href="../guides.html">Projects and guides</a><a href="../daily.html">Daily blog</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div>
+<p>Project · Robotics</p>
+<h1>Our robot was flawless at home. Then came the competition</h1>
+<p>By Muhammad Zain Adil · December 2026</p>
+</header>
+<main id="main" class="layout">
+<details class="toc"><summary>On this page</summary><ol>
+<li><a href="#what-we-built">What we built</a></li>
+<li><a href="#fourteen-sensors-not-sixteen">Fourteen sensors, not sixteen</a></li>
+<li><a href="#how-it-follows-the-line">How it follows the line</a></li>
+<li><a href="#then-we-saw-the-track">Then we saw the track</a></li>
+<li><a href="#what-i-would-tell-you-before-you-start">What I would tell you before you start</a></li>
+</ol></details>
+<article class="post">
+<p>At home, our line-following robot finished the track in under 30 seconds. At the competition, it couldn't follow the line at all. Here is how we built it, and the one thing we never thought to check.</p>
+
+<h2 id="what-we-built">What we built</h2>
+<p>It is a small robot that follows a white line on a black floor by itself. An ESP32-S3 board runs the code, and 14 sensors at the front look for the line.</p>
+<p>It was a group project. I was only supposed to do the software, but the sensor board looked so fun that I ended up making half of it. It was the best part of the project.</p>
+
+<h2 id="fourteen-sensors-not-sixteen">Fourteen sensors, not sixteen</h2>
+<p>We built everything on perfboard, partly from things we found at home. We didn't buy a ready-made sensor bar. We used bare sensors and soldered them on one by one, each with its resistors.</p>
+<p>The plan was 16 sensors. Then we ran out of space on the board, so 14 it was.</p>
+<p>We also added a small screen, so we could talk to the robot without a laptop. If you build one, do this. It makes testing much easier.</p>
+
+<h2 id="how-it-follows-the-line">How it follows the line</h2>
+<ol>
+<li>Each sensor shines infrared light on the floor and measures how much comes back. White reflects more than black.</li>
+<li>The code uses all 14 readings to work out where the line is.</li>
+<li>If the line is off-centre, one wheel slows down and the other speeds up.</li>
+<li>It repeats this hundreds of times a second.</li>
+</ol>
+<p>Deciding how hard to turn is the job of a PID controller. Turn too little and the robot misses the curve. Turn too much and it swings from side to side. Finding the numbers in between is called tuning, and it was hell.</p>
+
+<h2 id="then-we-saw-the-track">Then we saw the track</h2>
+<p>Our practice track had a matt floor and a matt line. The competition track was shiny.</p>
+<figure><div class="diagram" tabindex="0"><svg viewBox="0 0 660 245" role="img" aria-label="On a matt floor only the white line reflects light back to the sensors. On a shiny floor the black parts reflect light too." font-family="inherit" font-size="15" fill="#18181b"><text x="165" y="30" text-anchor="middle" font-weight="700">Matt floor</text><rect x="40" y="70" width="250" height="25" rx="4" fill="#18181b"/><text x="165" y="60" text-anchor="middle">Sensors</text><path d="M60 95L78 178L96 95" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.15"/><path d="M145 95L163 178L181 95" fill="none" stroke="#2563eb" stroke-width="3" opacity="1"/><path d="M230 95L248 178L266 95" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.15"/><rect x="20" y="180" width="290" height="22" fill="#3f3f46"/><rect x="133" y="180" width="62" height="22" fill="#fff" stroke="#18181b"/><text x="165" y="232" text-anchor="middle">Only the white line looks bright</text><text x="495" y="30" text-anchor="middle" font-weight="700">Shiny floor</text><rect x="370" y="70" width="250" height="25" rx="4" fill="#18181b"/><text x="495" y="60" text-anchor="middle">Sensors</text><path d="M390 95L408 178L426 95" fill="none" stroke="#2563eb" stroke-width="3" opacity="1"/><path d="M475 95L493 178L511 95" fill="none" stroke="#2563eb" stroke-width="3" opacity="1"/><path d="M560 95L578 178L596 95" fill="none" stroke="#2563eb" stroke-width="3" opacity="1"/><rect x="350" y="180" width="290" height="22" fill="#3f3f46"/><rect x="463" y="180" width="62" height="22" fill="#fff" stroke="#18181b"/><text x="495" y="232" text-anchor="middle">Everything looks bright</text></svg></div><figcaption>On a shiny floor, even the black parts can reflect light back at the sensors.</figcaption></figure>
+<p>The reflections confused our bare sensors so badly that they couldn't tell black from white. All that tuning didn't matter, because the robot couldn't see the line.</p>
+<p>There was a lot of cheering up to do that day.</p>
+
+<h2 id="what-i-would-tell-you-before-you-start">What I would tell you before you start</h2>
+<div class="callout">
+<p><strong>Ask what the competition track is made of,</strong> and practise on the same surface.</p>
+</div>
+<div class="tips">
+<ul>
+<li><strong>Test on a shiny floor early,</strong> before you spend days on tuning.</li>
+<li><strong>Plan the sensor board on paper first,</strong> so that everything fits.</li>
+<li><strong>Test each sensor</strong> before you solder the next one.</li>
+<li><strong>Tune one number at a time,</strong> starting at low speed.</li>
+</ul>
+</div>
+<div class="callout quiet">
+<p><strong>Want to build one?</strong> The wiring, code and tuning steps are in my <a href="https://github.com/Zmoresem/mechatronics-projects/tree/main/line-follower">guide on GitHub</a>. If you get stuck, email me at <a href="mailto:muhammadzain.mechtro@gmail.com?subject=Question%20about%20the%20line%20follower">muhammadzain.mechtro@gmail.com</a>.</p>
+</div>
+<p class="more">Read next<br><a href="water-level-indicator.html">We made four circuit boards and three failed: our water level indicator</a></p>
+</article>
+</main>
+
+<footer><p>© 2026 Zain Adil · <a href="../index.html">Built at Air Uni</a></p></footer>
+</body>
+</html>
