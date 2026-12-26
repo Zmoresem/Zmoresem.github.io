@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Parking System with ESP32-S3: Sensors, Gate and Website</title>
+<meta name="description" content="How our ESP32-S3 smart parking system finds free bays, opens its own gate and takes reservations on a website, and the problems we hit while building it.">
+<link rel="canonical" href="https://zmoresem.github.io/posts/smart-parking-esp32.html">
+<meta property="og:title" content="Smart Parking System with ESP32-S3: Sensors, Gate and Website">
+<meta property="og:description" content="How our ESP32-S3 smart parking system finds free bays, opens its own gate and takes reservations on a website, and the problems we hit while building it.">
+<meta property="og:url" content="https://zmoresem.github.io/posts/smart-parking-esp32.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://zmoresem.github.io/images/smart-parking-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Cpath d='M9 32V20q0-5 5-5h4q5 0 5-5V0' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "If it works, don't touch it: our smart parking project",
+ "description": "How our ESP32-S3 smart parking system finds free bays, opens its own gate and takes reservations on a website, and the problems we hit while building it.",
+ "url": "https://zmoresem.github.io/posts/smart-parking-esp32.html",
+ "mainEntityOfPage": "https://zmoresem.github.io/posts/smart-parking-esp32.html",
+ "image": "https://zmoresem.github.io/images/smart-parking-share.png",
+ "datePublished": "2026-12-26",
+ "author": {
+  "@type": "Person",
+  "@id": "https://zmoresem.github.io/#zain",
+  "name": "Muhammad Zain Adil",
+  "url": "https://zmoresem.github.io/",
+  "sameAs": [
+   "https://github.com/Zmoresem",
+   "https://www.linkedin.com/in/zain-adil-724514206/"
+  ]
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="post-head">
+<div class="bar"><a class="home" href="../index.html">Built at Air Uni</a><nav aria-label="Main"><a href="../guides.html">Projects and guides</a><a href="../daily.html">Daily blog</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div>
+<p>Project · Electronics and code</p>
+<h1>If it works, don't touch it: our smart parking project</h1>
+<p>By Muhammad Zain Adil · December 2026</p>
+</header>
+<main id="main" class="layout">
+<details class="toc"><summary>On this page</summary><ol>
+<li><a href="#what-it-does">What it does</a></li>
+<li><a href="#the-hardware-was-the-easy-part">The hardware was the easy part</a></li>
+<li><a href="#too-much-and-too-little">Too much and too little</a></li>
+<li><a href="#four-problems-you-will-probably-hit-too">Four problems you will probably hit too</a></li>
+<li><a href="#what-i-would-tell-you-before-you-start">What I would tell you before you start</a></li>
+</ol></details>
+<article class="post">
+<p>We built a small car park that knows which bays are free and opens the gate for you. The hardware was the easy part. The hardest "bug" wasn't even in the code: I couldn't decide what the website should be.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<p>It was a group project of three. I worked on the software. The whole thing runs on one ESP32-S3 board.</p>
+<figure><img src="../images/smart-parking.webp" width="1300" height="497" alt="Drawing of the car park: a car waits at a gate with a sensor on each side, a screen shows two of four slots free, and the four bays are free, reserved, taken and free"><figcaption>From our project poster. The blue dots are the six sensors.</figcaption></figure>
+<ol>
+<li>A car arrives, and a sensor in front of the gate sees it.</li>
+<li>If a bay is free, the gate opens. If the lot is full, it stays closed and a small screen says so.</li>
+<li>A second sensor sees the car pass, and the gate closes.</li>
+<li>A sensor at each of the four bays tells the board which ones are taken.</li>
+</ol>
+<p>The board also runs its own website over Wi-Fi. It shows the bays live, has buttons for the gate and lets you reserve a bay. If the Wi-Fi drops, the parking itself keeps working.</p>
+
+<h2 id="the-hardware-was-the-easy-part">The hardware was the easy part</h2>
+<p>We put everything on a breadboard and connected each sensor to a pin on the ESP32. That was most of it. No circuit boards and no clothes iron this time.</p>
+
+<h2 id="too-much-and-too-little">Too much and too little</h2>
+<p>The software was the tricky part, and the website most of all. It was too much and too little at the same time.</p>
+<p>But it did what it had to do, so I left it alone. Typical engineering: if it's working, don't touch it.</p>
+
+<h2 id="four-problems-you-will-probably-hit-too">Four problems you will probably hit too</h2>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>What happened</th><th>Why</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>The gate motor only buzzed</td><td>The board's 3.3 V pin is too weak for it</td><td>Give the motor its own 5 V supply, and join the two grounds</td></tr>
+<tr><td>The gate stopped opening after we rewired it</td><td>We moved the wire to a new pin, but the code still used the old one</td><td>Change the pin number in the code too</td></tr>
+<tr><td>The Wi-Fi wouldn't connect</td><td>The network was 5 GHz, and the ESP32 can't join those</td><td>Use a 2.4 GHz network</td></tr>
+<tr><td>The website was slow</td><td>Debug messages that nobody was reading held up the code</td><td>Stop the code from waiting on them. Each request went from about 1 second to 0.06</td></tr>
+</tbody></table></div>
+
+<h2 id="what-i-would-tell-you-before-you-start">What I would tell you before you start</h2>
+<div class="callout">
+<p><strong>Write down what the website must do before you design it.</strong> Ours needed three things: show the bays, control the gate and reserve a bay.</p>
+</div>
+<div class="tips">
+<ul>
+<li><strong>Get the sensors and the gate working first.</strong> The website comes after.</li>
+<li><strong>Test one part at a time,</strong> so you know which one is broken.</li>
+<li><strong>Save a copy when it works,</strong> before you change anything.</li>
+</ul>
+</div>
+<p>It isn't perfect. When we wrote our report, two of the bay sensors and the gate on its own power supply still needed another test.</p>
+<div class="callout quiet">
+<p><strong>Want to build one?</strong> The wiring, code and tests are in my <a href="https://github.com/Zmoresem/smart-parking-esp32">guide on GitHub</a>. If you get stuck, email me at <a href="mailto:muhammadzain.mechtro@gmail.com?subject=Question%20about%20the%20smart%20parking%20project">muhammadzain.mechtro@gmail.com</a>.</p>
+</div>
+<p class="more">Read next<br><a href="drone-frame-solidworks.html">We thought the digital project would be easy: designing a drone frame</a></p>
+</article>
+</main>
+
+<footer><p>© 2026 Zain Adil · <a href="../index.html">Built at Air Uni</a></p></footer>
+</body>
+</html>
