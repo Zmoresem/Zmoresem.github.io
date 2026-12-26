@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Level Indicator with LM324: No Arduino, No Code</title>
+<meta name="description" content="How we built a four-stage water level indicator with one LM324 chip, four LEDs and a buzzer: parts, how it works, making the PCB at home and what went wrong.">
+<link rel="canonical" href="https://zmoresem.github.io/posts/water-level-indicator.html">
+<meta property="og:title" content="Water Level Indicator with LM324: No Arduino, No Code">
+<meta property="og:description" content="How we built a four-stage water level indicator with one LM324 chip, four LEDs and a buzzer: parts, how it works, making the PCB at home and what went wrong.">
+<meta property="og:url" content="https://zmoresem.github.io/posts/water-level-indicator.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://zmoresem.github.io/images/liquid-level-indicator.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Cpath d='M9 32V20q0-5 5-5h4q5 0 5-5V0' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "We made four circuit boards and three failed: our water level indicator",
+ "description": "How we built a four-stage water level indicator with one LM324 chip, four LEDs and a buzzer: parts, how it works, making the PCB at home and what went wrong.",
+ "url": "https://zmoresem.github.io/posts/water-level-indicator.html",
+ "mainEntityOfPage": "https://zmoresem.github.io/posts/water-level-indicator.html",
+ "image": "https://zmoresem.github.io/images/liquid-level-indicator.jpg",
+ "datePublished": "2026-12-26",
+ "author": {
+  "@type": "Person",
+  "@id": "https://zmoresem.github.io/#zain",
+  "name": "Muhammad Zain Adil",
+  "url": "https://zmoresem.github.io/",
+  "sameAs": [
+   "https://github.com/Zmoresem",
+   "https://www.linkedin.com/in/zain-adil-724514206/"
+  ]
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="post-head">
+<div class="bar"><a class="home" href="../index.html">Built at Air Uni</a><nav aria-label="Main"><a href="../guides.html">Projects and guides</a><a href="../daily.html">Daily blog</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div>
+<p>Project · Electronics</p>
+<h1>We made four circuit boards and three failed: our water level indicator</h1>
+<p>By Muhammad Zain Adil · December 2026</p>
+</header>
+<main id="main" class="layout">
+<details class="toc"><summary>On this page</summary><ol>
+<li><a href="#what-it-does">What it does</a></li>
+<li><a href="#four-boards-one-survivor">Four boards, one survivor</a></li>
+<li><a href="#how-it-works">How it works</a></li>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#making-the-board-at-home">Making the board at home</a></li>
+<li><a href="#did-it-work">Did it work?</a></li>
+<li><a href="#what-i-would-do-differently">What I would do differently</a></li>
+</ol></details>
+<article class="post">
+<p>We finished this project at 6 a.m., two hours before the deadline. It is a circuit that shows how full a tank is, and I built it with three classmates in my first semester of mechatronics. Here is how it works, and how we nearly ended up with nothing.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<p>Four wires sit at different heights in a tank. As the water rises, it touches them one by one, and each one lights an LED. When the tank is full, a buzzer sounds.</p>
+<figure><div class="diagram" tabindex="0"><svg viewBox="0 0 680 300" role="img" aria-label="A half-full tank. The water covers probes 1 and 2, so the green and yellow LEDs are on and the orange and red LEDs are off." font-family="inherit" font-size="15" fill="#18181b"><rect x="62" y="155" width="256" height="122" fill="#bfd4ff"/><path d="M60 40V279H320V40" fill="none" stroke="#18181b" stroke-width="4"/><path d="M80 25V262" stroke="#2563eb" stroke-width="4"/><circle cx="80" cy="262" r="6" fill="#2563eb"/><text x="76" y="16" text-anchor="middle">Common</text><path d="M130 25V70" stroke="#52525b" stroke-width="4"/><circle cx="130" cy="70" r="6" fill="#18181b"/><text x="130" y="16" text-anchor="middle">4</text><circle cx="430" cy="70" r="15" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="456" y="75">Level 4, red + buzzer: off</text><path d="M168 25V125" stroke="#52525b" stroke-width="4"/><circle cx="168" cy="125" r="6" fill="#18181b"/><text x="168" y="16" text-anchor="middle">3</text><circle cx="430" cy="125" r="15" fill="#fff" stroke="#ea580c" stroke-width="3"/><text x="456" y="130">Level 3, orange: off</text><path d="M206 25V180" stroke="#52525b" stroke-width="4"/><circle cx="206" cy="180" r="6" fill="#18181b"/><text x="206" y="16" text-anchor="middle">2</text><circle cx="430" cy="180" r="15" fill="#ca8a04" stroke="#ca8a04" stroke-width="3"/><text x="456" y="185">Level 2, yellow: on</text><path d="M244 25V235" stroke="#52525b" stroke-width="4"/><circle cx="244" cy="235" r="6" fill="#18181b"/><text x="244" y="16" text-anchor="middle">1</text><circle cx="430" cy="235" r="15" fill="#16a34a" stroke="#16a34a" stroke-width="3"/><text x="456" y="240">Level 1, green: on</text></svg></div><figcaption>A half-full tank. The water covers the first two probes, so two LEDs are on.</figcaption></figure>
+<p>There is no Arduino and no code. One LM324 chip does all the work.</p>
+
+<h2 id="four-boards-one-survivor">Four boards, one survivor</h2>
+<p>It started well. A friend and I drew four or five board layouts in Proteus, with a few more parts than we really needed. We bought the components from College Road, printed the layouts and made four boards at home with a clothes iron.</p>
+<p>Then they started failing. One, two, three.</p>
+<p>The fourth one worked at 6 a.m. Our deadline was 8 a.m. If we had made only one board, we would have had nothing to show.</p>
+<figure><img src="../images/level-indicator-board.jpg" width="1050" height="800" loading="lazy" alt="The finished brown circuit board with four LEDs, a buzzer, one chip and five probe wires, connected to a 9 volt battery"><figcaption>The fourth board. The loose wires are the four probes and the common wire.</figcaption></figure>
+
+<h2 id="how-it-works">How it works</h2>
+<p>The LM324 has four comparators inside. A comparator looks at two voltages and tells you which one is higher.</p>
+<ol>
+<li>Two equal resistors split the 9 V battery to make a 4.5 V reference.</li>
+<li>A 10 kΩ resistor holds each dry probe at about 9 V.</li>
+<li>When water touches a probe, a small current flows through the water to the common wire, and the probe's voltage drops.</li>
+<li>Below 4.5 V, the comparator switches on and its LED lights.</li>
+</ol>
+<p>The fourth output also turns on a transistor, which sounds the buzzer.</p>
+
+<h2 id="what-you-need">What you need</h2>
+<div class="tips">
+<ul>
+<li><strong>Chip:</strong> one LM324</li>
+<li><strong>LEDs:</strong> green, yellow, orange and red, with four 220 Ω resistors</li>
+<li><strong>Other resistors:</strong> six 10 kΩ and one 4.7 kΩ</li>
+<li><strong>Alarm:</strong> one BC547 transistor and one 9 V active buzzer</li>
+<li><strong>Connections:</strong> screw terminals, a 9 V battery with a clip, and five wires for the probes</li>
+</ul>
+</div>
+<p>We wanted bare copper wire for the probes but couldn't find any, so we used jumper wires. They worked.</p>
+
+<h2 id="making-the-board-at-home">Making the board at home</h2>
+<p>Here is the short version. The <a href="https://github.com/Zmoresem/mechatronics-projects/tree/main/liquid-level-indicator">full guide on GitHub</a> has every connection and a test for each stage.</p>
+<ol>
+<li>Print the layout on glossy paper with a <strong>laser</strong> printer.</li>
+<li>Clean the copper board until it shines.</li>
+<li>Put the paper on the copper and press it with a hot clothes iron.</li>
+<li>Soak it, rub the paper away and fix any gaps with a permanent marker.</li>
+<li>Etch the board in ferric chloride until the bare copper is gone.</li>
+<li>Drill the holes, check the tracks, then solder.</li>
+</ol>
+<div class="callout">
+<p><strong>Be careful with ferric chloride.</strong> Wear gloves and eye protection, and don't pour it down the drain.</p>
+</div>
+
+<h2 id="did-it-work">Did it work?</h2>
+<p>Yes. First we joined the probe wires to the common wire one at a time. The LEDs came on in order, and the buzzer sounded at the fourth. Then we tried it in water, and it worked there too.</p>
+<figure><img src="../images/liquid-level-indicator.jpg" width="900" height="677" loading="lazy" alt="The board with all four LEDs lit, its probe wires joined together on a breadboard"><figcaption>All four LEDs on during the wire test.</figcaption></figure>
+<p>It isn't perfect. The probes slowly corrode in water, and an LED can flicker when the water is just touching its probe.</p>
+
+<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<div class="tips">
+<ul>
+<li><strong>Start days earlier.</strong> Not the night before.</li>
+<li><strong>Still make spare boards.</strong> We needed all four.</li>
+<li><strong>Never use an inkjet printer.</strong> The ink spreads and ruins the pattern.</li>
+<li><strong>Solder very, very carefully.</strong> If solder touches the next track, it is hard to remove and can ruin the board.</li>
+</ul>
+</div>
+<div class="callout quiet">
+<p><strong>Want to build one?</strong> Follow the <a href="https://github.com/Zmoresem/mechatronics-projects/tree/main/liquid-level-indicator">step-by-step guide on GitHub</a>. If you get stuck, email me at <a href="mailto:muhammadzain.mechtro@gmail.com?subject=Question%20about%20the%20level%20indicator">muhammadzain.mechtro@gmail.com</a>.</p>
+</div>
+<p class="more">Read next<br><a href="first-semester-survival.html">How to survive your first semester of engineering: groups, tools and too many lab reports</a></p>
+</article>
+</main>
+
+<footer><p>© 2026 Zain Adil · <a href="../index.html">Built at Air Uni</a></p></footer>
+</body>
+</html>
