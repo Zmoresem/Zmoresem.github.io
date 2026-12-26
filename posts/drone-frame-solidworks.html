@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing a Drone Frame in SolidWorks: A First-Year Project</title>
+<meta name="description" content="How three first-year students designed a quadcopter frame in SolidWorks: the limits we had to meet, the order we modelled it in, and the fight with the weight.">
+<link rel="canonical" href="https://zmoresem.github.io/posts/drone-frame-solidworks.html">
+<meta property="og:title" content="Designing a Drone Frame in SolidWorks: A First-Year Project">
+<meta property="og:description" content="How three first-year students designed a quadcopter frame in SolidWorks: the limits we had to meet, the order we modelled it in, and the fight with the weight.">
+<meta property="og:url" content="https://zmoresem.github.io/posts/drone-frame-solidworks.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://zmoresem.github.io/images/drone-frame-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Cpath d='M9 32V20q0-5 5-5h4q5 0 5-5V0' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "We thought the digital project would be easy: designing a drone frame",
+ "description": "How three first-year students designed a quadcopter frame in SolidWorks: the limits we had to meet, the order we modelled it in, and the fight with the weight.",
+ "url": "https://zmoresem.github.io/posts/drone-frame-solidworks.html",
+ "mainEntityOfPage": "https://zmoresem.github.io/posts/drone-frame-solidworks.html",
+ "image": "https://zmoresem.github.io/images/drone-frame-share.png",
+ "datePublished": "2026-12-29",
+ "author": {
+  "@type": "Person",
+  "@id": "https://zmoresem.github.io/#zain",
+  "name": "Muhammad Zain Adil",
+  "url": "https://zmoresem.github.io/",
+  "sameAs": [
+   "https://github.com/Zmoresem",
+   "https://www.linkedin.com/in/zain-adil-724514206/"
+  ]
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="post-head">
+<div class="bar"><a class="home" href="../index.html">Built at Air Uni</a><nav aria-label="Main"><a href="../guides.html">Projects and guides</a><a href="../daily.html">Daily blog</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div>
+<p>Project · Engineering Drawing</p>
+<h1>We thought the digital project would be easy: designing a drone frame</h1>
+<p>By Muhammad Zain Adil · December 2026</p>
+</header>
+<main id="main" class="layout">
+<details class="toc"><summary>On this page</summary><ol>
+<li><a href="#knowing-what-to-build-is-the-hard-part">Knowing what to build is the hard part</a></li>
+<li><a href="#3-a-m-on-a-bus">3 a.m. on a bus</a></li>
+<li><a href="#the-fight-with-the-weight">The fight with the weight</a></li>
+<li><a href="#the-order-we-modelled-it-in">The order we modelled it in</a></li>
+<li><a href="#what-i-would-tell-you-before-you-start">What I would tell you before you start</a></li>
+</ol></details>
+<article class="post">
+<p>No soldering, no wiring, nothing to burn. Our drone frame was fully digital, so we thought it would be our easiest project. Hell no.</p>
+
+<h2 id="knowing-what-to-build-is-the-hard-part">Knowing what to build is the hard part</h2>
+<p>Our Engineering Drawing course asked us to design a drone frame as a single part in SolidWorks. Clicking the buttons is not the hard part. Knowing what to build is.</p>
+<figure><img src="../images/drone-frame.webp" width="509" height="360" loading="lazy" alt="SolidWorks model of a grey quadcopter frame with four arms, round motor mounts and four legs"><figcaption>Our frame: one flat plate, four arms, four legs and a tray for the battery.</figcaption></figure>
+<p>The frame had to meet strict limits. These are the main ones:</p>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Limit</th></tr>
+<tr><td>Weight</td><td>200 g at most</td></tr>
+<tr><td>Motor to motor, diagonally</td><td>250 to 400 mm</td></tr>
+<tr><td>Battery space</td><td>100 × 35 × 25 mm</td></tr>
+<tr><td>Ground clearance</td><td>At least 40 mm</td></tr>
+<tr><td>Thinnest wall</td><td>2 mm</td></tr>
+</table></div>
+
+<h2 id="3-a-m-on-a-bus">3 a.m. on a bus</h2>
+<p>I was travelling to my hometown and expected everything to go smoothly.</p>
+<p>Instead, I was on a bus at 3 a.m., working in SolidWorks. The three of us got on a call and did the whole thing together.</p>
+
+<h2 id="the-fight-with-the-weight">The fight with the weight</h2>
+<p>We started with a rough sketch, so that we all had the same idea in our heads. Then we worked out the exact dimensions, and those depended on the weight.</p>
+<p>That was the worst part. I rebuilt the compartment for the battery and components again and again to match the weight.</p>
+<p>Here is a trick to do before you draw anything. Mass is volume times density, so a weight limit is also a volume limit. With a plastic of 1.02 g/cm³, 200 g gives you about 196 cm³ to spend on the whole frame.</p>
+
+<h2 id="the-order-we-modelled-it-in">The order we modelled it in</h2>
+<ol>
+<li>The battery tray, then the hollow inside it.</li>
+<li>The four legs, then their feet.</li>
+<li>The flat plate with the arms, motor holes and slots, all in one sketch.</li>
+<li><strong>Combine</strong>, to join everything into one part.</li>
+<li>The material, then <strong>Mass Properties</strong> to check the weight.</li>
+</ol>
+<p>After all that, the 2D drawing was quite easy.</p>
+
+<h2 id="what-i-would-tell-you-before-you-start">What I would tell you before you start</h2>
+<div class="tips">
+<ul>
+<li><strong>Decide what the drone is for</strong> before you open SolidWorks.</li>
+<li><strong>Agree on a rough sketch</strong> with your whole group first.</li>
+<li><strong>Check the weight after every big change,</strong> not at the end.</li>
+<li><strong>Save often.</strong> SolidWorks will annoy you.</li>
+</ul>
+</div>
+<p>This was a design exercise. We haven't printed or flown it.</p>
+<div class="callout quiet">
+<p><strong>Designing your own?</strong> The full steps and common problems are in my <a href="https://github.com/Zmoresem/mechatronics-projects/tree/main/solidworks-drone-frame">guide on GitHub</a>. If you get stuck, email me at <a href="mailto:muhammadzain.mechtro@gmail.com?subject=Question%20about%20the%20drone%20frame">muhammadzain.mechtro@gmail.com</a>.</p>
+</div>
+<p class="more">Read next<br><a href="line-following-robot.html">Our robot was flawless at home. Then came the competition</a></p>
+</article>
+</main>
+
+<footer><p>© 2026 Zain Adil · <a href="../index.html">Built at Air Uni</a></p></footer>
+</body>
+</html>
