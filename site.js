@@ -24,11 +24,10 @@ for (const form of document.querySelectorAll('form[data-action]')) {
     button.disabled = true;
     status.textContent = 'Sending…';
     try {
-      await call({...data, important: data.important === 'on', action: form.dataset.action, visitor});
+      await call({...data, action: form.dataset.action, visitor});
       status.textContent = form.dataset.done;
       if (form.dataset.action === 'post') {
         form.elements.text.value = '';
-        form.elements.important.checked = false;
         loadChat();
       } else form.reset();
     } catch (err) {
