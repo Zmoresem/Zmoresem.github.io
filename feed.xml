@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Subscribers are emailed from this file, within about an hour. Newest entry first.
+New post or daily entry: add an <entry>. Update worth an email: change that entry's <updated>. Small fixes: leave this file alone. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Built at Air Uni</title>
+<id>https://zmoresem.github.io/</id>
+<link href="https://zmoresem.github.io/"/>
+<link rel="self" href="https://zmoresem.github.io/feed.xml"/>
+<updated>2026-12-26T00:00:00Z</updated>
+<author><name>Zain Adil</name></author>
+<entry>
+<id>https://zmoresem.github.io/posts/smart-parking-esp32.html</id>
+<title>If it works, don't touch it: our smart parking project</title>
+<link href="https://zmoresem.github.io/posts/smart-parking-esp32.html"/>
+<updated>2026-12-26T00:00:00Z</updated>
+<summary>Six sensors, a gate that opens itself, and a website I couldn't make up my mind about.</summary>
+</entry>
+<entry>
+<id>https://zmoresem.github.io/posts/drone-frame-solidworks.html</id>
+<title>We thought the digital project would be easy: designing a drone frame</title>
+<link href="https://zmoresem.github.io/posts/drone-frame-solidworks.html"/>
+<updated>2026-12-26T00:00:00Z</updated>
+<summary>Strict limits, a 3 a.m. call from a bus, and a battery tray I rebuilt again and again.</summary>
+</entry>
+<entry>
+<id>https://zmoresem.github.io/posts/line-following-robot.html</id>
+<title>Our robot was flawless at home. Then came the competition</title>
+<link href="https://zmoresem.github.io/posts/line-following-robot.html"/>
+<updated>2026-12-26T00:00:00Z</updated>
+<summary>Fourteen sensors, a lot of PID tuning, and the shiny track that beat us.</summary>
+</entry>
+<entry>
+<id>https://zmoresem.github.io/posts/water-level-indicator.html</id>
+<title>We made four circuit boards and three failed: our water level indicator</title>
+<link href="https://zmoresem.github.io/posts/water-level-indicator.html"/>
+<updated>2026-12-26T00:00:00Z</updated>
+<summary>One chip, four LEDs, a buzzer and no code. How it works, how we made the board at home, and the 6 a.m. finish.</summary>
+</entry>
+<entry>
+<id>https://zmoresem.github.io/posts/first-semester-survival.html</id>
+<title>How to survive your first semester of engineering: groups, tools and too many lab reports</title>
+<link href="https://zmoresem.github.io/posts/first-semester-survival.html"/>
+<updated>2026-12-25T00:00:00Z</updated>
+<summary>Choosing a group, the tools worth buying, laptops, lab reports and staying sane, from someone five days away from finals.</summary>
+</entry>
+<entry>
+<id>https://zmoresem.github.io/posts/ibcc-equivalence.html</id>
+<title>My IBCC equivalence took a month because of my name. Here is how to avoid that</title>
+<link href="https://zmoresem.github.io/posts/ibcc-equivalence.html"/>
+<updated>2026-12-24T00:00:00Z</updated>
+<summary>The documents, fees, subjects and grade conversion for O and A Level students, and what to do when your certificates don't match.</summary>
+</entry>
+<entry>
+<id>https://zmoresem.github.io/posts/getting-into-air-uni.html</id>
+<title>Why I chose mechatronics, and how I actually got into Air University</title>
+<link href="https://zmoresem.github.io/posts/getting-into-air-uni.html"/>
+<updated>2026-12-24T00:00:00Z</updated>
+<summary>From a British curriculum in the UAE to entry tests on four hours of sleep: the tests, the documents, the hostels, and the tips I wish I'd had.</summary>
+</entry>
+</feed>

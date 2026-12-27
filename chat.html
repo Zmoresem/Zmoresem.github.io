@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat | Built at Air Uni</title>
+<meta name="description" content="A public chat for students interested in mechatronics and Air University, Islamabad.">
+<link rel="canonical" href="https://zmoresem.github.io/chat.html">
+<meta property="og:title" content="Chat | Built at Air Uni">
+<meta property="og:description" content="A public chat for students interested in mechatronics and Air University, Islamabad.">
+<meta property="og:url" content="https://zmoresem.github.io/chat.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zmoresem.github.io/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Cpath d='M9 32V20q0-5 5-5h4q5 0 5-5V0' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="post-head wide">
+<div class="bar"><a class="home" href="index.html">Built at Air Uni</a><nav aria-label="Main"><a href="guides.html">Projects and guides</a><a href="daily.html">Daily blog</a><a href="chat.html" aria-current="page">Chat</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></div>
+<h1>Chat</h1>
+<p>Ask a question or say hello. Anyone can read and write here, and the room clears itself 6 hours after the last message.</p>
+</header>
+<main id="main" class="band">
+<div class="grid chat">
+<div class="room">
+<ol id="chat-log" role="log" aria-label="Chat messages" tabindex="0"></ol>
+<p id="chat-status" class="hint" role="status">Loading messages…</p>
+</div>
+<form class="form" data-action="post" data-done="Posted.">
+<label for="m-name">Name</label>
+<input id="m-name" name="name" autocomplete="nickname" maxlength="40" required>
+<label for="m-text">Message</label>
+<textarea id="m-text" name="text" rows="4" maxlength="500" required></textarea>
+<label class="check"><input type="checkbox" name="important"> Important: highlight it and email it to Zain</label>
+<input class="trap" name="leave_blank" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn">Post message</button>
+<p role="status"></p>
+<p class="hint">Be kind. Abusive messages are blocked, and people who keep sending them are banned.</p>
+<p class="hint">Everyone can see what you post, so leave out phone numbers and private details. For something private, <a href="index.html#contact">send me a message</a>.</p>
+</form>
+</div>
+</main>
+
+<footer><p>© 2026 Zain Adil · <a href="index.html">Built at Air Uni</a> · <a href="index.html#subscribe">Get new posts by email</a></p></footer>
+</body>
+</html>
